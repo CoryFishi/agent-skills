@@ -1,0 +1,11 @@
+{
+  "name": "agent-skills",
+  "owner": { "name": "CoryFishi" },
+  "plugins": [
+    {
+      "name": "kit",
+      "source": "./kit",
+      "description": "A personal selection of agent skills for review, verification, writing, and understanding code."
+    }
+  ]
+}
