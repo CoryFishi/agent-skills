@@ -58,6 +58,11 @@ Read the code each comment describes, not only the comment. Give every comment o
   "GitHub creates the pull ref a moment after the Pull Request, so wait for it" is how that system
   works, and the wait is the right design: Keep. "Retried because our cache sometimes returns the
   old row" and "pinned until upstream fixes #812" both end with a fix: Workaround.
+- **Code that tolerates an older version** (a default for a field an old client omits, a fallback
+  for an old format) is a Workaround unless the repository writes down how far back it supports.
+  Where it does, the comment is a Keep and that support window is its removal condition.
+- **A number a comment copies from a constant** ("the last 60 days", "at most 2000") is checked
+  against the constant. Different: Stale. The same: Keep, but list it as **Will drift**.
 - **Stale needs proof**: the line, symbol or commit that contradicts the comment. `git log -S` and
   `git blame` date a claim; age alone proves nothing. Without proof it is **Unsure**: list it with
   the question a person could answer.
@@ -70,6 +75,8 @@ Read the code each comment describes, not only the comment. Give every comment o
   commit that did it (`git log -S`) and whether it could run today: do the symbols it names still
   exist? Record both, and what the live code does without it.
 - Licence headers, tool directives and doc comments a docs build publishes are Keep unless false.
+  A doc comment that a generator copies into other files (API docs, exported types) is false in
+  those files too: name them in the finding.
 
 Done when the category counts add up to the number collected, less the strings dropped.
 
