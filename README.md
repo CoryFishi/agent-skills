@@ -21,6 +21,8 @@ Every skill runs only when you type it, as `/kit:<name>`.
 | `create-verification-skill` | A project has no scripted way to launch the app and prove a feature works. |
 | `maintain-verification-skill` | That generated skill has drifted from the app. |
 | `comment-audit` | You want comments sorted into keep, noise, stale, or workaround, and resolved. Reports by default; edits only with `--fix`. |
+| `comment-pass` | You wrote or fixed code and want the comments that change added trimmed before you commit. |
+| `write-adr` | A decision was made that later code must follow, and you want it recorded as an ADR. |
 | `correct` | You keep correcting agents for the same mistakes in a repo. |
 | `reflect` | A task finished and you want its lessons turned into skill edits. |
 | `how` | You want a walkthrough of how a subsystem works. |
@@ -47,4 +49,4 @@ These skills come from [pstack](https://github.com/cursor/plugins/tree/main/psta
 
 The skills use Cursor tool names. Each skill tells the agent to read `kit/docs/harness/claude-code.md`, which maps those names to Claude Code.
 
-`comment-audit` is not from pstack. It is copied from the `cia-insomniac-agents` repository (`skills/comment-audit`).
+`comment-audit` is not from pstack. It is copied from the `cia-insomniac-agents` repository (`skills/comment-audit`). `comment-pass` and `write-adr` are rewritten from the StoreTracker repository's skills of the same names, with the project-specific paths, tools and rules removed.
