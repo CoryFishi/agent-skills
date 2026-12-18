@@ -7,7 +7,7 @@ argument-hint: "What would you like to learn about?"
 
 # Teach
 
-Teach a skill over multiple sessions. For a one-off code walkthrough, the user can use [`/c-suite:how`](../how/SKILL.md) or [`/c-suite:why`](../why/SKILL.md).
+Teach a skill over multiple sessions. For a one-off code walkthrough, the user can use [`/c-suite:explain-code`](../explain-code/SKILL.md) or [`/c-suite:explain-decision`](../explain-decision/SKILL.md).
 
 ## Teaching Workspace
 

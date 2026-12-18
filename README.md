@@ -14,6 +14,32 @@ Cory's collection of agent skills for designing, building, testing and reviewing
 Run a skill with `/c-suite:<name>`. For example, start a design interview with
 `/c-suite:grill-with-docs How should we handle partial refunds?`
 
+#### Renamed skills in 0.8.0
+
+Seventeen skills have new names that say what they do. Replace the old name in saved commands, for example `/c-suite:ketchup` becomes `/c-suite:catch-up`. The old names are removed.
+
+| Old | New |
+|---|---|
+| `ketchup` | `catch-up` |
+| `correct` | `stop-repeat-mistakes` |
+| `sharpen` | `deepen-prompt` |
+| `reframe` | `find-expert-terms` |
+| `wait-what` | `explain-simpler` |
+| `in-your-own-words` | `restate-goal` |
+| `how` | `explain-code` |
+| `why` | `explain-decision` |
+| `update-skills` | `check-upstream` |
+| `qa-only` | `qa-report` |
+| `comment-pass` | `trim-new-comments` |
+| `principle-laziness-protocol` | `principle-smallest-change` |
+| `principle-foundational-thinking` | `principle-data-structures-first` |
+| `principle-build-the-lever` | `principle-build-the-tool` |
+| `principle-boundary-discipline` | `principle-validate-at-boundaries` |
+| `principle-outcome-oriented-execution` | `principle-converge-on-the-target` |
+| `principle-exhaust-the-design-space` | `principle-prototype-alternatives` |
+
+If you used the installer for another tool, run it again. It removes the old folders and adds the new ones.
+
 #### Switching from `kit`
 
 In `/plugin`, refresh the `coryfishi-skills` marketplace, install C-Suite in the same scope as `kit`, then disable `kit`. Replace `/kit:` with `/c-suite:` in saved commands. The individual skill names are unchanged.
@@ -62,7 +88,7 @@ What the installer changes from the Claude Code plugin:
 
 #### Chat apps
 
-ChatGPT, the Gemini app and other chat apps can't load skill folders, so the installer doesn't help there. To use a skill in a chat app, open its `SKILL.md` under `c-suite/skills/<name>/`, paste the text below the frontmatter into the chat, and add your request. If it links to a guide, such as `grill-me`'s link to `c-suite/docs/grilling.md`, paste that too. This works well for skills that only talk, such as `grill-me`, `unslop`, `sharpen`, `wait-what` and the `principle-*` rules. Skills that read your code, run commands or start agents need a coding agent.
+ChatGPT, the Gemini app and other chat apps can't load skill folders, so the installer doesn't help there. To use a skill in a chat app, open its `SKILL.md` under `c-suite/skills/<name>/`, paste the text below the frontmatter into the chat, and add your request. If it links to a guide, such as `grill-me`'s link to `c-suite/docs/grilling.md`, paste that too. This works well for skills that only talk, such as `grill-me`, `unslop`, `deepen-prompt`, `explain-simpler` and the `principle-*` rules. Skills that read your code, run commands or start agents need a coding agent.
 
 ## Skills
 
@@ -81,9 +107,9 @@ These commands run when you type them. They include the supporting guides they n
 | `handoff` | You want another agent to pick up the work from a brief saved in the system temp directory. |
 | `retro` | You want to identify which checks, tools, or instructions would have improved a coding session. |
 | `teach` | You want a course across sessions. It saves lessons, sources, and progress in the learning workspace. |
-| `wait-what` | You want the last reply explained again with more context and simpler language. |
+| `explain-simpler` | You want the last reply explained again with more context and simpler language. |
 
-**Upgrading from 0.3.x** — Use `wait-what` in place of `bro`, `retro` in place of `reflect`, and `code-review` in place of `interrogate`. The old commands are removed. For a one-off explanation of code, use `how` and `why`. The new `teach` writes files in the current directory unless you choose another workspace.
+**Upgrading from 0.3.x** — Use `explain-simpler` in place of `bro`, `retro` in place of `reflect`, and `code-review` in place of `interrogate`. The old commands are removed. For a one-off explanation of code, use `explain-code` and `explain-decision`. The new `teach` writes files in the current directory unless you choose another workspace.
 
 ### Garry Tan's gstack
 
@@ -92,48 +118,48 @@ These four commands run when you type them. They use the tools available in your
 | Skill | Use it when |
 |---|---|
 | [`plan-eng-review`](c-suite/skills/plan-eng-review/SKILL.md) | You have a design and want to check data flow, failure recovery, test coverage and performance before coding. |
-| [`qa-only`](c-suite/skills/qa-only/SKILL.md) | You want to exercise an app, API, CLI, worker, job or webhook and get reproducible bug reports without changing code or tests. |
+| [`qa-report`](c-suite/skills/qa-report/SKILL.md) | You want to exercise an app, API, CLI, worker, job or webhook and get reproducible bug reports without changing code or tests. |
 | [`test-audit`](c-suite/skills/test-audit/SKILL.md) | You want to find weak or duplicate tests and see which regressions they protect. Edits require approval for a specific batch. |
 | [`write-skill`](c-suite/skills/write-skill/SKILL.md) | You want to create or trim a skill, check it against the tools it describes and try it on a realistic task. |
 
-After `grill-with-docs`, try `/c-suite:plan-eng-review docs/refunds.md`. Once the feature runs, use `/c-suite:qa-only` with the review's test plan. To check the tests themselves, try `/c-suite:test-audit tests --since main`.
+After `grill-with-docs`, try `/c-suite:plan-eng-review docs/refunds.md`. Once the feature runs, use `/c-suite:qa-report` with the review's test plan. To check the tests themselves, try `/c-suite:test-audit tests --since main`.
 
 ### Other C-Suite skills
 
 | Skill | Use it when |
 |---|---|
-| [`update-skills`](c-suite/skills/update-skills/SKILL.md) | You want to check the skills we imported from other creators and choose which improvements to bring into C-Suite. |
+| [`check-upstream`](c-suite/skills/check-upstream/SKILL.md) | You want to check the skills we imported from other creators and choose which improvements to bring into C-Suite. |
 | `blast-radius` | You want to know what a change could break outside the diff. |
 | `benchmark-checklist` | You measured a speedup or regression and want the number vetted. |
 | `create-verification-skill` | A project has no scripted way to launch the app and prove a feature works. |
 | `maintain-verification-skill` | That generated skill has drifted from the app. |
 | `comment-audit` | You want comments sorted into keep, noise, stale, or workaround, and resolved. Reports by default; edits only with `--fix`. |
-| `comment-pass` | You wrote or fixed code and want the comments that change added trimmed before you commit. |
+| `trim-new-comments` | You wrote or fixed code and want the comments that change added trimmed before you commit. |
 | `write-adr` | A decision was made that later code must follow, and you want it recorded as an ADR. |
-| `correct` | You keep correcting agents for the same mistakes in a repo. |
-| `how` | You want a walkthrough of how a subsystem works. |
-| `why` | You want to know why code was built this way, from commits and PRs. |
-| `ketchup` | You want to be caught up on a long chat and see what waits on you. |
-| `sharpen` | You want a prompt made deeper before you send it. |
-| `reframe` | You cannot name what you are building and want the expert terms. |
+| `stop-repeat-mistakes` | You keep correcting agents for the same mistakes in a repo. |
+| `explain-code` | You want a walkthrough of how a subsystem works. |
+| `explain-decision` | You want to know why code was built this way, from commits and PRs. |
+| `catch-up` | You want to be caught up on a long chat and see what waits on you. |
+| `deepen-prompt` | You want a prompt made deeper before you send it. |
+| `find-expert-terms` | You cannot name what you are building and want the expert terms. |
 | `unslop` | You want AI tells removed from writing. |
 | `technical-writing` | You are writing docs, READMEs, PR descriptions, or commit messages. |
 | `typescript-best-practices` | You are reading or editing TypeScript. |
 | `arena` | You want several parallel attempts at one task, merged into the best result. |
-| `in-your-own-words` | You want the agent to restate your goal before it starts. |
+| `restate-goal` | You want the agent to restate your goal before it starts. |
 
 The 24 `principle-*` skills are short engineering rules from pstack.
 
 ## Maintaining imported skills
 
-Run `/c-suite:update-skills` to check every collection. Narrow it to a creator with `/c-suite:update-skills mattpocock`, `/c-suite:update-skills pstack` or `/c-suite:update-skills gstack`. A single skill works too, for example `/c-suite:update-skills grill-with-docs`.
+Run `/c-suite:check-upstream` to check every collection. Narrow it to a creator with `/c-suite:check-upstream mattpocock`, `/c-suite:check-upstream pstack` or `/c-suite:check-upstream gstack`. A single skill works too, for example `/c-suite:check-upstream grill-with-docs`.
 
-The command reports changes first. It checks the selected upstream directories, shared guides and license files against the last reviewed commits in the [source record](c-suite/skills/update-skills/references/sources.json). The three skills from `cia-insomniac-agents` and StoreTracker need a separate comparison with a known checkout. To bring in a change, open this repository and ask for the specific improvements you want to adopt.
+The command reports changes first. It checks the selected upstream directories, shared guides and license files against the last reviewed commits in the [source record](c-suite/skills/check-upstream/references/sources.json). The three skills from `cia-insomniac-agents` and StoreTracker need a separate comparison with a known checkout. To bring in a change, open this repository and ask for the specific improvements you want to adopt.
 
 You can run the read-only check directly from the repository root with Node.js 18 or newer. Add `--offline` to check the local inventory without contacting GitHub.
 
 ```powershell
-node c-suite/skills/update-skills/scripts/check.mjs
+node c-suite/skills/check-upstream/scripts/check.mjs
 ```
 
 ## Origin
@@ -144,6 +170,8 @@ The ten commands in the first table are adapted from [Matt Pocock's skills, vers
 
 The four gstack commands are adapted from [Garry Tan's gstack, version 1.113.0.0](https://github.com/garrytan/gstack/tree/2429925b04b27c4a2657480f68c43d623ff4559f) under the [MIT license](c-suite/LICENSE-gstack). They use project tools and report in chat by default. The shared [test guidance](c-suite/docs/test-value.md) draws on [OpenClaw's test audit](https://github.com/openclaw/openclaw/blob/a214e76/.agents/skills/test-audit/SKILL.md) ([MIT](c-suite/LICENSE-openclaw)). `write-skill` draws on [Nico Bailon's skill-diet](https://github.com/nicobailon/skill-diet/tree/5f41df1) ([MIT](c-suite/LICENSE-skill-diet)).
 
-The 24 principles and 15 other skills come from [Lauren Tan's pstack, version 0.15.51](https://github.com/cursor/plugins/tree/8519d086ddfcc39141ee186d63fb30f27e30f4fb/harness/pstack/claude-code), under the [MIT license](c-suite/LICENSE-pstack). The [Claude Code adapter](c-suite/docs/harness/claude-code.md) maps Cursor tools to Claude Code and omits commands outside this selection. `arena` omits the reference to `poteto-mode`. `ketchup` uses `wait-what` for plain language.
+The 24 principles and 15 other skills come from [Lauren Tan's pstack, version 0.15.51](https://github.com/cursor/plugins/tree/8519d086ddfcc39141ee186d63fb30f27e30f4fb/harness/pstack/claude-code), under the [MIT license](c-suite/LICENSE-pstack). The [Claude Code adapter](c-suite/docs/harness/claude-code.md) maps Cursor tools to Claude Code and omits commands outside this selection. `arena` omits the reference to `poteto-mode`. `catch-up` uses `explain-simpler` for plain language.
 
-`comment-audit` is copied from the `cia-insomniac-agents` repository (`skills/comment-audit`). `comment-pass` and `write-adr` are rewritten from the StoreTracker repository's skills of the same names, with the project-specific paths, tools and rules removed.
+Some skills have clearer names than their originals. The [source record](c-suite/skills/check-upstream/references/sources.json) maps each upstream name to the local one, so upstream changes still reach the renamed skill. From pstack: `ketchup`, `correct`, `sharpen`, `reframe`, `in-your-own-words`, `how`, `why` and six principles, listed in [Renamed skills in 0.8.0](#renamed-skills-in-080). From Matt Pocock: `wait-what`. From gstack: `qa-only`.
+
+`comment-audit` is copied from the `cia-insomniac-agents` repository (`skills/comment-audit`). `trim-new-comments` and `write-adr` are rewritten from the StoreTracker repository's `comment-pass` and `write-adr` skills, with the project-specific paths, tools and rules removed.
