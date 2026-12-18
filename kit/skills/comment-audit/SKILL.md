@@ -126,13 +126,17 @@ Report in this order, leading with the counts per category:
 5. **Switched off** (counted in Noise): `file:line`, what it did, the commit that switched it
    off, and whether it could still run.
 6. **Unsure**: each with its question.
+7. **Will drift** (counted in Keep): `file:line`, the number and the constant it copies.
 
-Keep is a count only. In report mode, stop here.
+Otherwise Keep is a count only. In report mode, stop here.
 
 With `--fix`:
 
 - Apply Noise and Stale together as one comment-only change. Check that the diff touches no code,
   then run the repository's format, lint and tests.
+- Where a corrected doc comment is copied into generated files, run the repository's generator so
+  they match. Never edit a generated file by hand.
+- Reword a Will drift comment to name the constant instead of its value, in that same change.
 - Name each Switched off removal that could still run in that change's description, so a reviewer
   can say it was meant to come back.
 - **Ask before each Workaround resolution**: every behaviour change, filed issue and ADR needs the

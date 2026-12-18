@@ -1,6 +1,6 @@
 {
   "name": "kit",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "A personal selection of agent skills for review, verification, writing, and understanding code. Derived from pstack (MIT).",
   "license": "MIT"
 }
