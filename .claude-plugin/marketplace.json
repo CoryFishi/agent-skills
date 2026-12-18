@@ -1,11 +1,12 @@
 {
   "name": "coryfishi-skills",
   "owner": { "name": "CoryFishi" },
+  "description": "CoryFishi's collection of Claude Code skills.",
   "plugins": [
     {
       "name": "kit",
       "source": "./kit",
-      "description": "A personal selection of agent skills for review, verification, writing, and understanding code."
+      "description": "Skills for design interviews, testing, debugging, review, writing, and learning. Includes adaptations from Matt Pocock and pstack."
     }
   ]
 }
