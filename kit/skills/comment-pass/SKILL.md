@@ -22,7 +22,8 @@ bash "$S" --staged   # only what is staged
 
 Where `CLAUDE_SKILL_DIR` is not set, use the folder this file is in.
 
-It prints `path:line: text` for each added comment line in code files. It skips `docs/`, agent
+It prints `path:line: text` for each added comment line in code files. It skips generated files
+(ones that say so in their first lines), `docs/`, agent
 instruction and skill folders, Markdown, lockfiles and minified files. Prose there is
 documentation, not code comments, so leave it alone. The list is a starting point:
 
