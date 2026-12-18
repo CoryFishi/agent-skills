@@ -54,6 +54,7 @@ After `grill-with-docs`, try `/c-suite:plan-eng-review docs/refunds.md`. Once th
 
 | Skill | Use it when |
 |---|---|
+| [`update-skills`](c-suite/skills/update-skills/SKILL.md) | You want to check the skills we imported from other creators and choose which improvements to bring into C-Suite. |
 | `blast-radius` | You want to know what a change could break outside the diff. |
 | `benchmark-checklist` | You measured a speedup or regression and want the number vetted. |
 | `create-verification-skill` | A project has no scripted way to launch the app and prove a feature works. |
@@ -75,6 +76,18 @@ After `grill-with-docs`, try `/c-suite:plan-eng-review docs/refunds.md`. Once th
 
 The 24 `principle-*` skills are short engineering rules from pstack.
 
+## Maintaining imported skills
+
+Run `/c-suite:update-skills` to check every collection. Narrow it to a creator with `/c-suite:update-skills mattpocock`, `/c-suite:update-skills pstack` or `/c-suite:update-skills gstack`. A single skill works too, for example `/c-suite:update-skills grill-with-docs`.
+
+The command reports changes first. It checks the selected upstream directories, shared guides and license files against the last reviewed commits in the [source record](c-suite/skills/update-skills/references/sources.json). The three skills from `cia-insomniac-agents` and StoreTracker need a separate comparison with a known checkout. To bring in a change, open this repository and ask for the specific improvements you want to adopt.
+
+You can run the read-only check directly from the repository root with Node.js 18 or newer. Add `--offline` to check the local inventory without contacting GitHub.
+
+```powershell
+node c-suite/skills/update-skills/scripts/check.mjs
+```
+
 ## Origin
 
 The ten commands in the first table are adapted from [Matt Pocock's skills, version 1.3.2](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b), under the [MIT license](c-suite/LICENSE-mattpocock). The interview commands share [grilling](c-suite/docs/grilling.md). `grill-with-docs` includes domain modeling and uses [write-adr](c-suite/skills/write-adr/SKILL.md) for the project's ADR conventions. Architecture review and TDD share [codebase design](c-suite/docs/codebase-design.md). `retro` includes [writing for agents](c-suite/skills/retro/writing-for-agents.md). These guides are read directly so they don't add duplicate commands.
@@ -83,6 +96,6 @@ The ten commands in the first table are adapted from [Matt Pocock's skills, vers
 
 The four gstack commands are adapted from [Garry Tan's gstack, version 1.113.0.0](https://github.com/garrytan/gstack/tree/2429925b04b27c4a2657480f68c43d623ff4559f) under the [MIT license](c-suite/LICENSE-gstack). They use project tools and report in chat by default. The shared [test guidance](c-suite/docs/test-value.md) draws on [OpenClaw's test audit](https://github.com/openclaw/openclaw/blob/a214e76/.agents/skills/test-audit/SKILL.md) ([MIT](c-suite/LICENSE-openclaw)). `write-skill` draws on [Nico Bailon's skill-diet](https://github.com/nicobailon/skill-diet/tree/5f41df1) ([MIT](c-suite/LICENSE-skill-diet)).
 
-The other skills and principles, apart from the three below, come from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), version 0.15.51, under the [MIT license](c-suite/LICENSE-pstack). The [Claude Code adapter](c-suite/docs/harness/claude-code.md) maps Cursor tools to Claude Code and omits commands outside this selection. `arena` omits the reference to `poteto-mode`. `ketchup` uses `wait-what` for plain language.
+The 24 principles and 15 other skills come from [Lauren Tan's pstack, version 0.15.51](https://github.com/cursor/plugins/tree/8519d086ddfcc39141ee186d63fb30f27e30f4fb/harness/pstack/claude-code), under the [MIT license](c-suite/LICENSE-pstack). The [Claude Code adapter](c-suite/docs/harness/claude-code.md) maps Cursor tools to Claude Code and omits commands outside this selection. `arena` omits the reference to `poteto-mode`. `ketchup` uses `wait-what` for plain language.
 
 `comment-audit` is copied from the `cia-insomniac-agents` repository (`skills/comment-audit`). `comment-pass` and `write-adr` are rewritten from the StoreTracker repository's skills of the same names, with the project-specific paths, tools and rules removed.

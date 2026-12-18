@@ -1,7 +1,7 @@
 {
   "name": "c-suite",
   "displayName": "C-Suite",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Skills for design interviews, testing, debugging, review, writing, and learning. Includes adaptations from Matt Pocock, Garry Tan's gstack, and pstack.",
   "author": { "name": "CoryFishi" },
   "license": "MIT"

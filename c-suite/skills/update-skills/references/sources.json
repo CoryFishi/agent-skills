@@ -1,0 +1,96 @@
+{
+  "sources": {
+    "pstack": {
+      "repo": "cursor/plugins",
+      "commit": "8519d086ddfcc39141ee186d63fb30f27e30f4fb",
+      "skills": {
+        "harness/pstack/claude-code/skills": [
+          "arena",
+          "benchmark-checklist",
+          "blast-radius",
+          "correct",
+          "create-verification-skill",
+          "how",
+          "in-your-own-words",
+          "ketchup",
+          "maintain-verification-skill",
+          "principle-attack-the-premise",
+          "principle-boundary-discipline",
+          "principle-build-the-lever",
+          "principle-encode-lessons-in-structure",
+          "principle-exhaust-the-design-space",
+          "principle-experience-first",
+          "principle-explain-the-number",
+          "principle-fix-root-causes",
+          "principle-foundational-thinking",
+          "principle-guard-the-context-window",
+          "principle-laziness-protocol",
+          "principle-make-operations-idempotent",
+          "principle-migrate-callers-then-delete-legacy-apis",
+          "principle-minimize-reader-load",
+          "principle-model-the-domain",
+          "principle-never-block-on-the-human",
+          "principle-outcome-oriented-execution",
+          "principle-prove-it-works",
+          "principle-redesign-from-first-principles",
+          "principle-separate-before-serializing-shared-state",
+          "principle-sequence-verifiable-units",
+          "principle-subtract-before-you-add",
+          "principle-test-behavior-not-implementation",
+          "principle-type-system-discipline",
+          "reframe",
+          "sharpen",
+          "technical-writing",
+          "typescript-best-practices",
+          "unslop",
+          "why"
+        ]
+      },
+      "shared": [
+        { "path": "harness/pstack/claude-code/docs/harness/claude-code.md", "local": "docs/harness/claude-code.md" },
+        { "path": "harness/pstack/claude-code/LICENSE", "local": "LICENSE-pstack" }
+      ]
+    },
+    "mattpocock": {
+      "repo": "mattpocock/skills",
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "skills": {
+        "skills/engineering": ["code-review", "diagnosing-bugs", "grill-with-docs", "improve-codebase-architecture", "retro", "tdd"],
+        "skills/productivity": ["grill-me", "handoff", "teach", "wait-what"]
+      },
+      "shared": [
+        { "path": "skills/productivity/grilling", "local": "docs/grilling.md", "skills": ["grill-me", "grill-with-docs"] },
+        { "path": "skills/engineering/domain-modeling", "local": "skills/grill-with-docs", "skills": ["grill-with-docs"] },
+        { "path": "skills/engineering/codebase-design", "local": "docs/codebase-design.md", "skills": ["improve-codebase-architecture", "tdd"] },
+        { "path": "skills/productivity/writing-for-agents", "local": "skills/retro/writing-for-agents.md", "skills": ["retro", "write-skill"] },
+        { "path": "LICENSE", "local": "LICENSE-mattpocock" }
+      ]
+    },
+    "gstack": {
+      "repo": "garrytan/gstack",
+      "commit": "2429925b04b27c4a2657480f68c43d623ff4559f",
+      "skills": {
+        ".": ["plan-eng-review", "qa-only", "test-audit", "write-skill"]
+      },
+      "shared": [
+        { "path": "docs/qa-without-a-webpage.md", "local": "skills/qa-only/SKILL.md", "skills": ["qa-only"] },
+        { "path": "docs/test-value-bar.md", "local": "docs/test-value.md", "skills": ["plan-eng-review", "qa-only", "test-audit"] },
+        { "path": "scripts/resolvers/test-value.ts", "local": "docs/test-value.md", "skills": ["plan-eng-review", "qa-only", "test-audit"] },
+        { "path": "LICENSE", "local": "LICENSE-gstack" },
+        { "path": "NOTICE.md", "local": "LICENSE-openclaw" },
+        { "path": "licenses/MIT-skill-diet.txt", "local": "LICENSE-skill-diet", "skills": ["write-skill"] }
+      ]
+    }
+  },
+  "manual": {
+    "cia-insomniac-agents": {
+      "import": "0567196d36ee2c05880863dffabdb102e642d4b4",
+      "skills": ["comment-audit"]
+    },
+    "StoreTracker": {
+      "import": "5be4ea670a5a49c76f74a53ec6c1d61118229eeb",
+      "skills": ["comment-pass", "write-adr"]
+    }
+  },
+  "local": ["update-skills"]
+}
