@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Catch the user up on what changed in this chat since the last message they wrote before `/ketchup`, and help them understand each change, not only where it stands. Then lay out every call waiting on them so they can make it from your reply alone. Notifications and subagent results are not their messages. Assume the user remembers their last message and nothing after it.
 
-Use the plain language of [`/kit:wait-what`](../wait-what/SKILL.md) throughout the catch-up. Say what changed for the user. For example, say "the tests pass". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Call each PR, branch, or agent by a name the user would know. If a fact needs context to make sense, give the context or leave the fact out.
+Use the plain language of [`/c-suite:wait-what`](../wait-what/SKILL.md) throughout the catch-up. Say what changed for the user. For example, say "the tests pass". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Call each PR, branch, or agent by a name the user would know. If a fact needs context to make sense, give the context or leave the fact out.
 
 ## Gather what changed
 

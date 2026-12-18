@@ -1,16 +1,20 @@
-# agent-skills
+# C-Suite
 
-A personal set of agent skills, packaged as a Claude Code plugin named `kit`.
+Cory's collection of Claude Code skills for designing, building, testing and reviewing software.
 
 ## Install
 
 ```
 /plugin marketplace add CoryFishi/agent-skills
-/plugin install kit@coryfishi-skills
+/plugin install c-suite@coryfishi-skills
 ```
 
-Run a skill with `/kit:<name>`. For example, start a design interview with
-`/kit:grill-with-docs How should we handle partial refunds?`
+Run a skill with `/c-suite:<name>`. For example, start a design interview with
+`/c-suite:grill-with-docs How should we handle partial refunds?`
+
+### Switching from `kit`
+
+In `/plugin`, refresh the `coryfishi-skills` marketplace, install C-Suite in the same scope as `kit`, then disable `kit`. Replace `/kit:` with `/c-suite:` in saved commands. The individual skill names are unchanged.
 
 ## Skills
 
@@ -39,14 +43,14 @@ These four commands run when you type them. They use the tools available in your
 
 | Skill | Use it when |
 |---|---|
-| [`plan-eng-review`](kit/skills/plan-eng-review/SKILL.md) | You have a design and want to check data flow, failure recovery, test coverage and performance before coding. |
-| [`qa-only`](kit/skills/qa-only/SKILL.md) | You want to exercise an app, API, CLI, worker, job or webhook and get reproducible bug reports without changing code or tests. |
-| [`test-audit`](kit/skills/test-audit/SKILL.md) | You want to find weak or duplicate tests and see which regressions they protect. Edits require approval for a specific batch. |
-| [`write-skill`](kit/skills/write-skill/SKILL.md) | You want to create or trim a skill, check it against the tools it describes and try it on a realistic task. |
+| [`plan-eng-review`](c-suite/skills/plan-eng-review/SKILL.md) | You have a design and want to check data flow, failure recovery, test coverage and performance before coding. |
+| [`qa-only`](c-suite/skills/qa-only/SKILL.md) | You want to exercise an app, API, CLI, worker, job or webhook and get reproducible bug reports without changing code or tests. |
+| [`test-audit`](c-suite/skills/test-audit/SKILL.md) | You want to find weak or duplicate tests and see which regressions they protect. Edits require approval for a specific batch. |
+| [`write-skill`](c-suite/skills/write-skill/SKILL.md) | You want to create or trim a skill, check it against the tools it describes and try it on a realistic task. |
 
-After `grill-with-docs`, try `/kit:plan-eng-review docs/refunds.md`. Once the feature runs, use `/kit:qa-only` with the review's test plan. To check the tests themselves, try `/kit:test-audit tests --since main`.
+After `grill-with-docs`, try `/c-suite:plan-eng-review docs/refunds.md`. Once the feature runs, use `/c-suite:qa-only` with the review's test plan. To check the tests themselves, try `/c-suite:test-audit tests --since main`.
 
-### Other kit skills
+### Other C-Suite skills
 
 | Skill | Use it when |
 |---|---|
@@ -73,12 +77,12 @@ The 24 `principle-*` skills are short engineering rules from pstack.
 
 ## Origin
 
-The ten commands in the first table are adapted from [Matt Pocock's skills, version 1.3.2](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b), under the [MIT license](kit/LICENSE-mattpocock). The interview commands share [grilling](kit/docs/grilling.md). `grill-with-docs` includes domain modeling and uses [write-adr](kit/skills/write-adr/SKILL.md) for the project's ADR conventions. Architecture review and TDD share [codebase design](kit/docs/codebase-design.md). `retro` includes [writing for agents](kit/skills/retro/writing-for-agents.md). These guides are read directly so they don't add duplicate commands.
+The ten commands in the first table are adapted from [Matt Pocock's skills, version 1.3.2](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b), under the [MIT license](c-suite/LICENSE-mattpocock). The interview commands share [grilling](c-suite/docs/grilling.md). `grill-with-docs` includes domain modeling and uses [write-adr](c-suite/skills/write-adr/SKILL.md) for the project's ADR conventions. Architecture review and TDD share [codebase design](c-suite/docs/codebase-design.md). `retro` includes [writing for agents](c-suite/skills/retro/writing-for-agents.md). These guides are read directly so they don't add duplicate commands.
 
 `code-review` uses the project's existing specs or issue tracker. The architecture report works offline. The debugging workflow includes a Bash template for manual steps and can also collect observations in chat.
 
-The four gstack commands are adapted from [Garry Tan's gstack, version 1.113.0.0](https://github.com/garrytan/gstack/tree/2429925b04b27c4a2657480f68c43d623ff4559f) under the [MIT license](kit/LICENSE-gstack). They use project tools and report in chat by default. The shared [test guidance](kit/docs/test-value.md) draws on [OpenClaw's test audit](https://github.com/openclaw/openclaw/blob/a214e76/.agents/skills/test-audit/SKILL.md) ([MIT](kit/LICENSE-openclaw)). `write-skill` draws on [Nico Bailon's skill-diet](https://github.com/nicobailon/skill-diet/tree/5f41df1) ([MIT](kit/LICENSE-skill-diet)).
+The four gstack commands are adapted from [Garry Tan's gstack, version 1.113.0.0](https://github.com/garrytan/gstack/tree/2429925b04b27c4a2657480f68c43d623ff4559f) under the [MIT license](c-suite/LICENSE-gstack). They use project tools and report in chat by default. The shared [test guidance](c-suite/docs/test-value.md) draws on [OpenClaw's test audit](https://github.com/openclaw/openclaw/blob/a214e76/.agents/skills/test-audit/SKILL.md) ([MIT](c-suite/LICENSE-openclaw)). `write-skill` draws on [Nico Bailon's skill-diet](https://github.com/nicobailon/skill-diet/tree/5f41df1) ([MIT](c-suite/LICENSE-skill-diet)).
 
-The other skills and principles, apart from the three below, come from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), version 0.15.51, under the [MIT license](kit/LICENSE-pstack). The [Claude Code adapter](kit/docs/harness/claude-code.md) maps Cursor tools to Claude Code and omits commands outside this selection. `arena` omits the reference to `poteto-mode`. `ketchup` uses `wait-what` for plain language.
+The other skills and principles, apart from the three below, come from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), version 0.15.51, under the [MIT license](c-suite/LICENSE-pstack). The [Claude Code adapter](c-suite/docs/harness/claude-code.md) maps Cursor tools to Claude Code and omits commands outside this selection. `arena` omits the reference to `poteto-mode`. `ketchup` uses `wait-what` for plain language.
 
 `comment-audit` is copied from the `cia-insomniac-agents` repository (`skills/comment-audit`). `comment-pass` and `write-adr` are rewritten from the StoreTracker repository's skills of the same names, with the project-specific paths, tools and rules removed.

@@ -16,7 +16,7 @@ Give the user the absolute path.
   problems and the next concrete step. Point to existing specs, commits, diffs
   and ADRs by path or URL instead of copying them.
 - Include a **Suggested skills** section with the relevant commands and when to
-  use them. Use `/kit:<name>` for commands from this plugin.
+  use them. Use `/c-suite:<name>` for commands from this plugin.
 
 Redact secrets, credentials and personal information before saving. Leave the
 project files untouched.

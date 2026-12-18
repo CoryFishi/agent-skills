@@ -40,7 +40,7 @@ material separately in bytes before editing. A new file starts at zero.
 | Tool | Flags and examples in help, validation in code, recovery in errors and repeatable checks in tests. |
 
 For a new skill, follow the target project's layout and invocation policy.
-When contributing to `kit` itself, add `kit/skills/<name>/SKILL.md`. Match
+When contributing to C-Suite itself, add `c-suite/skills/<name>/SKILL.md`. Match
 the YAML `name` to the directory, give it a `description` and set
 `disable-model-invocation: true` for a manual command. Update the command
 list and relevant pointers. Avoid dependencies on personal paths.

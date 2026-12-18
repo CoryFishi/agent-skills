@@ -7,11 +7,11 @@ argument-hint: "What would you like to learn about?"
 
 # Teach
 
-Teach a skill over multiple sessions. For a one-off code walkthrough, the user can use [`/kit:how`](../how/SKILL.md) or [`/kit:why`](../why/SKILL.md).
+Teach a skill over multiple sessions. For a one-off code walkthrough, the user can use [`/c-suite:how`](../how/SKILL.md) or [`/c-suite:why`](../why/SKILL.md).
 
 ## Teaching Workspace
 
-Use the user's chosen learning workspace, defaulting to the directory where `/kit:teach` was invoked. Inspect it first. Resume an existing mission when it fits, and keep unrelated project files intact. Resolve all output paths below from the learning workspace. The format links point to templates in the plugin.
+Use the user's chosen learning workspace, defaulting to the directory where `/c-suite:teach` was invoked. Inspect it first. Resume an existing mission when it fits, and keep unrelated project files intact. Resolve all output paths below from the learning workspace. The format links point to templates in the plugin.
 
 - `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
 - `./reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.

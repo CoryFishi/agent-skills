@@ -4,8 +4,9 @@
   "description": "CoryFishi's collection of Claude Code skills.",
   "plugins": [
     {
-      "name": "kit",
-      "source": "./kit",
+      "name": "c-suite",
+      "displayName": "C-Suite",
+      "source": "./c-suite",
       "description": "Skills for design interviews, testing, debugging, review, writing, and learning. Includes adaptations from Matt Pocock, Garry Tan's gstack, and pstack."
     }
   ]

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Test audit
 
-`/kit:test-audit [paths...] [--since <ref>] [--max-candidates N]`
+`/c-suite:test-audit [paths...] [--since <ref>] [--max-candidates N]`
 
 Start read-only. Return a report in chat. Leave the checkout untouched until
 the user approves specific changes. Never commit, push or open a PR.
