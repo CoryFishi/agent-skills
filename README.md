@@ -1,177 +1,152 @@
-# C-Suite
+<p align="center">
+  <img src="assets/logo.svg" alt="C-Suite" width="128" height="128">
+</p>
 
-Cory's collection of agent skills for designing, building, testing and reviewing software. They install as a Claude Code plugin, and into Codex, Gemini CLI, Cursor and other agents with the installer below.
+<h1 align="center">C-Suite</h1>
+
+<p align="center">
+  57 skills for coding agents, from the first design question to the final code review.
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> &middot;
+  <a href="#skills">Skills</a> &middot;
+  <a href="#credits">Credits</a> &middot;
+  <a href="https://github.com/CoryFishi/agent-skills/releases">Releases</a>
+</p>
 
 ## Install
 
 ### Claude Code
 
-```
+Run both commands in Claude Code to install the full collection.
+
+```text
 /plugin marketplace add CoryFishi/agent-skills
 /plugin install c-suite@coryfishi-skills
 ```
 
-Run a skill with `/c-suite:<name>`. For example, start a design interview with
-`/c-suite:grill-with-docs How should we handle partial refunds?`
+Try `/c-suite:grill-me Should we cache this endpoint?`
 
-#### Renamed skills in 0.8.0
+### Codex, Gemini CLI, Cursor and other agents
 
-Seventeen skills have new names that say what they do. Replace the old name in saved commands, for example `/c-suite:ketchup` becomes `/c-suite:catch-up`. The old names are removed.
+With Node.js 18 or newer, clone the repository or unpack the source ZIP from [Releases](https://github.com/CoryFishi/agent-skills/releases).
 
-| Old | New |
-|---|---|
-| `ketchup` | `catch-up` |
-| `correct` | `stop-repeat-mistakes` |
-| `sharpen` | `deepen-prompt` |
-| `reframe` | `find-expert-terms` |
-| `wait-what` | `explain-simpler` |
-| `in-your-own-words` | `restate-goal` |
-| `how` | `explain-code` |
-| `why` | `explain-decision` |
-| `update-skills` | `check-upstream` |
-| `qa-only` | `qa-report` |
-| `comment-pass` | `trim-new-comments` |
-| `principle-laziness-protocol` | `principle-smallest-change` |
-| `principle-foundational-thinking` | `principle-data-structures-first` |
-| `principle-build-the-lever` | `principle-build-the-tool` |
-| `principle-boundary-discipline` | `principle-validate-at-boundaries` |
-| `principle-outcome-oriented-execution` | `principle-converge-on-the-target` |
-| `principle-exhaust-the-design-space` | `principle-prototype-alternatives` |
-
-If you used the installer for another tool, run it again. It removes the old folders and adds the new ones.
-
-#### Switching from `kit`
-
-In `/plugin`, refresh the `coryfishi-skills` marketplace, install C-Suite in the same scope as `kit`, then disable `kit`. Replace `/kit:` with `/c-suite:` in saved commands. The individual skill names are unchanged.
-
-### Other tools: Codex, Gemini CLI, Cursor and more
-
-The skills are plain `SKILL.md` folders, so any coding agent that reads Agent Skills can use them. What matters is the tool, not the model: GPT, Gemini, Claude, Llama or a local model all work, as long as the tool running it loads skill folders.
-
-First, clone this repository. The installer needs Node.js 18 or newer.
-
-```
-git clone https://github.com/CoryFishi/agent-skills
+```sh
+git clone https://github.com/CoryFishi/agent-skills.git
 cd agent-skills
 ```
 
-Then run the line for your tool:
+Run one command from the repository root, then restart your agent.
 
-| Tool | Command | Installs into | Call a skill with |
-|---|---|---|---|
-| Codex | `node c-suite/scripts/install.mjs codex` | `~/.agents/skills` | `$tdd`, or `/skills` to pick one |
-| Gemini CLI | `node c-suite/scripts/install.mjs gemini` | `~/.gemini/skills` | Ask for it by name: "use the tdd skill" |
-| Cursor | `node c-suite/scripts/install.mjs cursor` | `~/.cursor/skills` | `/tdd` |
-| OpenCode | `node c-suite/scripts/install.mjs agents` | `~/.agents/skills` | Ask for it by name |
-| GitHub Copilot CLI | `node c-suite/scripts/install.mjs --dir ~/.copilot/skills` | `~/.copilot/skills` | Ask for it by name |
-| Any other agent | `node c-suite/scripts/install.mjs --dir <its skills folder>` | That folder | However that agent calls skills |
+| Agent | Install all skills |
+| --- | --- |
+| Codex, OpenCode or a shared install with Gemini CLI | `node c-suite/scripts/install.mjs agents` |
+| Gemini CLI only | `node c-suite/scripts/install.mjs gemini` |
+| Cursor | `node c-suite/scripts/install.mjs cursor` |
+| GitHub Copilot CLI | `node c-suite/scripts/install.mjs --dir ~/.copilot/skills` |
+| Other agents | `node c-suite/scripts/install.mjs --dir <skills-folder>` |
 
-`~` is your home folder, `C:\Users\<you>` on Windows. You can type `~` in `--dir` in any shell, including PowerShell.
+Try `$grill-me Should we cache this endpoint?` in Codex or `/grill-me` in Cursor. Gemini CLI also reads the shared folder, so choose just one install for Gemini.
 
-Restart the agent after installing. Then check that it works by calling `grill-me` with a question, for example "use the grill-me skill: should we cache this endpoint?"
-
-Notes:
-
-- **Codex, Gemini CLI and OpenCode all read `~/.agents/skills`.** If you use more than one of them, install once with `agents`, which also covers Codex. Don't also install with `gemini`, or Gemini CLI loads every skill twice.
-- **Gemini CLI** may need Agent Skills turned on in its settings first.
-- **One repository only:** add `--project` to install into the current repository's `.agents/skills`, `.gemini/skills` or `.cursor/skills` instead of your home folder. Run it from that repository, and give the installer's full path.
-- **Update:** run `git pull` in this repository, then the same install command again.
-- **Remove:** add `--uninstall` to the same command. It deletes only what the installer added.
-- **Preview:** add `--dry-run` to see what would change without writing anything.
-
-What the installer changes from the Claude Code plugin:
-
-- **Shared guides** go into a hidden `.c-suite` folder next to the skills, and the links point there.
-- **Tool names.** Skills that name Cursor or Claude Code tools link to [an adapter](c-suite/docs/harness/other.md) that maps each one to the job it does, with a fallback when your tool has nothing like it. For example, `arena` runs its candidates one after another if your tool can't start subagents.
-- **Typed-only skills.** 54 skills run only when you call them. Cursor honours their `disable-model-invocation` flag. Codex gets the same rule through `agents/openai.yaml`. For other tools, the description also says to run the skill only when asked by name.
-- **Folder names.** The installer won't replace a skill folder with the same name from another source, such as your own `tdd`, unless you pass `--force`.
-
-#### Chat apps
-
-ChatGPT, the Gemini app and other chat apps can't load skill folders, so the installer doesn't help there. To use a skill in a chat app, open its `SKILL.md` under `c-suite/skills/<name>/`, paste the text below the frontmatter into the chat, and add your request. If it links to a guide, such as `grill-me`'s link to `c-suite/docs/grilling.md`, paste that too. This works well for skills that only talk, such as `grill-me`, `unslop`, `deepen-prompt`, `explain-simpler` and the `principle-*` rules. Skills that read your code, run commands or start agents need a coding agent.
+To update, pull the latest changes or unpack a newer release and rerun your command. Add `--dry-run` to preview changes or `--uninstall` to remove the installed skills.
 
 ## Skills
 
-### Matt Pocock
+[Design](#design) &middot; [Development](#development) &middot; [Testing and review](#testing-and-review) &middot; [Writing and learning](#writing-and-learning) &middot; [Agent workflows](#agent-workflows) &middot; [Principles](#principles)
 
-These commands run when you type them. They include the supporting guides they need, so you can use them without installing another plugin or running a setup command.
+### Design
 
-| Skill | Use it when |
-|---|---|
-| `grill-with-docs` | You want to work through a design, update the project glossary as you agree on terms, and record important decisions as ADRs. |
-| `grill-me` | You want the same interview in chat, with no file changes. |
-| `tdd` | You want to build one behavior at a time, starting with a failing test. |
-| `diagnosing-bugs` | You need a repeatable way to reproduce a bug or slowdown, test possible causes, and verify the fix. |
-| `improve-codebase-architecture` | You want a visual report on where simpler interfaces could hide more complexity, followed by a design discussion. |
-| `code-review` | You want separate checks against the repo's coding standards and the feature requirements. |
-| `handoff` | You want another agent to pick up the work from a brief saved in the system temp directory. |
-| `retro` | You want to identify which checks, tools, or instructions would have improved a coding session. |
-| `teach` | You want a course across sessions. It saves lessons, sources, and progress in the learning workspace. |
-| `explain-simpler` | You want the last reply explained again with more context and simpler language. |
+| Skill | What it does |
+| --- | --- |
+| [`grill-me`](c-suite/skills/grill-me/SKILL.md) | Work through a design one question at a time in chat. |
+| [`grill-with-docs`](c-suite/skills/grill-with-docs/SKILL.md) | Interview you about a design and record agreed terms and decisions in the repo. |
+| [`find-expert-terms`](c-suite/skills/find-expert-terms/SKILL.md) | Find the vocabulary specialists use for the problem you're solving. |
+| [`plan-eng-review`](c-suite/skills/plan-eng-review/SKILL.md) | Check a plan for failure modes, data flow, performance and test coverage. |
+| [`improve-codebase-architecture`](c-suite/skills/improve-codebase-architecture/SKILL.md) | Map where simpler interfaces could hide complexity and discuss the tradeoffs. |
+| [`write-adr`](c-suite/skills/write-adr/SKILL.md) | Capture an architecture decision in the project's own ADR format. |
 
-**Upgrading from 0.3.x** — Use `explain-simpler` in place of `bro`, `retro` in place of `reflect`, and `code-review` in place of `interrogate`. The old commands are removed. For a one-off explanation of code, use `explain-code` and `explain-decision`. The new `teach` writes files in the current directory unless you choose another workspace.
+### Development
 
-### Garry Tan's gstack
+| Skill | What it does |
+| --- | --- |
+| [`arena`](c-suite/skills/arena/SKILL.md) | Try several solutions and combine the strongest parts. |
+| [`tdd`](c-suite/skills/tdd/SKILL.md) | Build one behavior at a time, starting with a failing test. |
+| [`diagnosing-bugs`](c-suite/skills/diagnosing-bugs/SKILL.md) | Reproduce a bug or slowdown, test competing explanations and verify the fix. |
+| [`typescript-best-practices`](c-suite/skills/typescript-best-practices/SKILL.md) | Apply TypeScript conventions when reading or changing code. |
+| [`explain-code`](c-suite/skills/explain-code/SKILL.md) | Walk through a subsystem and show where each responsibility lives. |
+| [`explain-decision`](c-suite/skills/explain-decision/SKILL.md) | Trace a design choice back to commits and pull requests. |
 
-These four commands run when you type them. They use the tools available in your project and work without a separate gstack installation.
+### Testing and review
 
-| Skill | Use it when |
-|---|---|
-| [`plan-eng-review`](c-suite/skills/plan-eng-review/SKILL.md) | You have a design and want to check data flow, failure recovery, test coverage and performance before coding. |
-| [`qa-report`](c-suite/skills/qa-report/SKILL.md) | You want to exercise an app, API, CLI, worker, job or webhook and get reproducible bug reports without changing code or tests. |
-| [`test-audit`](c-suite/skills/test-audit/SKILL.md) | You want to find weak or duplicate tests and see which regressions they protect. Edits require approval for a specific batch. |
-| [`write-skill`](c-suite/skills/write-skill/SKILL.md) | You want to create or trim a skill, check it against the tools it describes and try it on a realistic task. |
+| Skill | What it does |
+| --- | --- |
+| [`code-review`](c-suite/skills/code-review/SKILL.md) | Check a change against both project conventions and the original requirements. |
+| [`blast-radius`](c-suite/skills/blast-radius/SKILL.md) | Trace what a change could break beyond the edited files. |
+| [`benchmark-checklist`](c-suite/skills/benchmark-checklist/SKILL.md) | Check whether a performance measurement is relevant and repeatable. |
+| [`qa-report`](c-suite/skills/qa-report/SKILL.md) | Exercise a running system and report reproducible bugs without editing code. |
+| [`test-audit`](c-suite/skills/test-audit/SKILL.md) | Find duplicate coverage, weak assertions and unnecessary test helpers. |
+| [`create-verification-skill`](c-suite/skills/create-verification-skill/SKILL.md) | Write a project skill that runs the app and checks a real user flow. |
+| [`maintain-verification-skill`](c-suite/skills/maintain-verification-skill/SKILL.md) | Update a verification skill when the app changes. |
+| [`comment-audit`](c-suite/skills/comment-audit/SKILL.md) | Classify existing comments and report stale or noisy ones. Use `--fix` to edit. |
+| [`trim-new-comments`](c-suite/skills/trim-new-comments/SKILL.md) | Trim redundant comments introduced by the current change. |
 
-After `grill-with-docs`, try `/c-suite:plan-eng-review docs/refunds.md`. Once the feature runs, use `/c-suite:qa-report` with the review's test plan. To check the tests themselves, try `/c-suite:test-audit tests --since main`.
+### Writing and learning
 
-### Other C-Suite skills
+| Skill | What it does |
+| --- | --- |
+| [`deepen-prompt`](c-suite/skills/deepen-prompt/SKILL.md) | Sharpen a prompt while keeping its scope intact. |
+| [`technical-writing`](c-suite/skills/technical-writing/SKILL.md) | Draft or edit docs, READMEs, pull request descriptions and commit messages. |
+| [`unslop`](c-suite/skills/unslop/SKILL.md) | Remove generic AI phrasing from prose. |
+| [`explain-simpler`](c-suite/skills/explain-simpler/SKILL.md) | Rephrase the last answer in plain language and fill in missing context. |
+| [`teach`](c-suite/skills/teach/SKILL.md) | Build interactive lessons and track learning progress across sessions. |
 
-| Skill | Use it when |
-|---|---|
-| [`check-upstream`](c-suite/skills/check-upstream/SKILL.md) | You want to check the skills we imported from other creators and choose which improvements to bring into C-Suite. |
-| `blast-radius` | You want to know what a change could break outside the diff. |
-| `benchmark-checklist` | You measured a speedup or regression and want the number vetted. |
-| `create-verification-skill` | A project has no scripted way to launch the app and prove a feature works. |
-| `maintain-verification-skill` | That generated skill has drifted from the app. |
-| `comment-audit` | You want comments sorted into keep, noise, stale, or workaround, and resolved. Reports by default; edits only with `--fix`. |
-| `trim-new-comments` | You wrote or fixed code and want the comments that change added trimmed before you commit. |
-| `write-adr` | A decision was made that later code must follow, and you want it recorded as an ADR. |
-| `stop-repeat-mistakes` | You keep correcting agents for the same mistakes in a repo. |
-| `explain-code` | You want a walkthrough of how a subsystem works. |
-| `explain-decision` | You want to know why code was built this way, from commits and PRs. |
-| `catch-up` | You want to be caught up on a long chat and see what waits on you. |
-| `deepen-prompt` | You want a prompt made deeper before you send it. |
-| `find-expert-terms` | You cannot name what you are building and want the expert terms. |
-| `unslop` | You want AI tells removed from writing. |
-| `technical-writing` | You are writing docs, READMEs, PR descriptions, or commit messages. |
-| `typescript-best-practices` | You are reading or editing TypeScript. |
-| `arena` | You want several parallel attempts at one task, merged into the best result. |
-| `restate-goal` | You want the agent to restate your goal before it starts. |
+### Agent workflows
 
-The 24 `principle-*` skills are short engineering rules from pstack.
+| Skill | What it does |
+| --- | --- |
+| [`restate-goal`](c-suite/skills/restate-goal/SKILL.md) | Have the agent explain its understanding of the task before starting. |
+| [`catch-up`](c-suite/skills/catch-up/SKILL.md) | Summarize what changed in a long conversation and what needs your input. |
+| [`handoff`](c-suite/skills/handoff/SKILL.md) | Save a brief so another agent can resume the work. |
+| [`retro`](c-suite/skills/retro/SKILL.md) | Review a session and rank improvements to tools, checks and instructions. |
+| [`stop-repeat-mistakes`](c-suite/skills/stop-repeat-mistakes/SKILL.md) | Turn recurring corrections into durable safeguards in the repo. |
+| [`write-skill`](c-suite/skills/write-skill/SKILL.md) | Create or trim a skill and test its instructions on a realistic task. |
+| [`check-upstream`](c-suite/skills/check-upstream/SKILL.md) | Compare imported skills with their sources and bring in selected changes. |
 
-## Maintaining imported skills
+### Principles
 
-Run `/c-suite:check-upstream` to check every collection. Narrow it to a creator with `/c-suite:check-upstream mattpocock`, `/c-suite:check-upstream pstack` or `/c-suite:check-upstream gstack`. A single skill works too, for example `/c-suite:check-upstream grill-with-docs`.
+| Skill | What it does |
+| --- | --- |
+| [`principle-attack-the-premise`](c-suite/skills/principle-attack-the-premise/SKILL.md) | Test the assumption shared by several failed fixes. |
+| [`principle-build-the-tool`](c-suite/skills/principle-build-the-tool/SKILL.md) | Build a reusable tool to perform or verify complex work. |
+| [`principle-converge-on-the-target`](c-suite/skills/principle-converge-on-the-target/SKILL.md) | Work toward the intended architecture in explicit phases. |
+| [`principle-data-structures-first`](c-suite/skills/principle-data-structures-first/SKILL.md) | Choose the core data structures before writing the logic. |
+| [`principle-encode-lessons-in-structure`](c-suite/skills/principle-encode-lessons-in-structure/SKILL.md) | Turn repeated instructions into constraints the code enforces. |
+| [`principle-experience-first`](c-suite/skills/principle-experience-first/SKILL.md) | Prioritize the user's experience when making product tradeoffs. |
+| [`principle-explain-the-number`](c-suite/skills/principle-explain-the-number/SKILL.md) | Explain what caused a measured result before relying on it. |
+| [`principle-fix-root-causes`](c-suite/skills/principle-fix-root-causes/SKILL.md) | Trace a symptom to the first point of failure and fix it there. |
+| [`principle-guard-the-context-window`](c-suite/skills/principle-guard-the-context-window/SKILL.md) | Keep large outputs and repeated reads from crowding out useful context. |
+| [`principle-make-operations-idempotent`](c-suite/skills/principle-make-operations-idempotent/SKILL.md) | Make retries safe after interruptions or partial failures. |
+| [`principle-migrate-callers-then-delete-legacy-apis`](c-suite/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | Move callers to the new API and remove the old one. |
+| [`principle-minimize-reader-load`](c-suite/skills/principle-minimize-reader-load/SKILL.md) | Reduce how much code a reader must follow to understand a change. |
+| [`principle-model-the-domain`](c-suite/skills/principle-model-the-domain/SKILL.md) | Represent domain concepts and valid states directly in code. |
+| [`principle-never-block-on-the-human`](c-suite/skills/principle-never-block-on-the-human/SKILL.md) | Keep moving on reversible decisions the agent can make. |
+| [`principle-prototype-alternatives`](c-suite/skills/principle-prototype-alternatives/SKILL.md) | Build competing prototypes before choosing an unfamiliar design. |
+| [`principle-prove-it-works`](c-suite/skills/principle-prove-it-works/SKILL.md) | Verify the result against the actual feature or artifact. |
+| [`principle-redesign-from-first-principles`](c-suite/skills/principle-redesign-from-first-principles/SKILL.md) | Reconsider the design with the new requirement included from the start. |
+| [`principle-separate-before-serializing-shared-state`](c-suite/skills/principle-separate-before-serializing-shared-state/SKILL.md) | Give concurrent workers independent state where possible. |
+| [`principle-sequence-verifiable-units`](c-suite/skills/principle-sequence-verifiable-units/SKILL.md) | Split large changes into steps that can each be checked. |
+| [`principle-smallest-change`](c-suite/skills/principle-smallest-change/SKILL.md) | Solve the problem with the smallest sufficient change. |
+| [`principle-subtract-before-you-add`](c-suite/skills/principle-subtract-before-you-add/SKILL.md) | Remove obsolete code before adding new behavior. |
+| [`principle-test-behavior-not-implementation`](c-suite/skills/principle-test-behavior-not-implementation/SKILL.md) | Assert results that callers can observe. |
+| [`principle-type-system-discipline`](c-suite/skills/principle-type-system-discipline/SKILL.md) | Use precise types to prevent invalid inputs and states. |
+| [`principle-validate-at-boundaries`](c-suite/skills/principle-validate-at-boundaries/SKILL.md) | Check external data where it enters the system. |
 
-The command reports changes first. It checks the selected upstream directories, shared guides and license files against the last reviewed commits in the [source record](c-suite/skills/check-upstream/references/sources.json). The three skills from `cia-insomniac-agents` and StoreTracker need a separate comparison with a known checkout. To bring in a change, open this repository and ask for the specific improvements you want to adopt.
+## Credits
 
-You can run the read-only check directly from the repository root with Node.js 18 or newer. Add `--offline` to check the local inventory without contacting GitHub.
+- [Matt Pocock's skills](https://github.com/mattpocock/skills) contributed `grill-me`, `grill-with-docs`, `tdd`, `diagnosing-bugs`, `improve-codebase-architecture`, `code-review`, `handoff`, `retro`, `teach` and `explain-simpler`. [License](c-suite/LICENSE-mattpocock)
+- [Garry Tan's gstack](https://github.com/garrytan/gstack) contributed `plan-eng-review`, `qa-report`, `test-audit` and `write-skill`. [License](c-suite/LICENSE-gstack)
+- [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/8519d086ddfcc39141ee186d63fb30f27e30f4fb/harness/pstack/claude-code) contributed all 24 principles plus `arena`, `benchmark-checklist`, `blast-radius`, `catch-up`, `create-verification-skill`, `deepen-prompt`, `explain-code`, `explain-decision`, `find-expert-terms`, `maintain-verification-skill`, `restate-goal`, `stop-repeat-mistakes`, `technical-writing`, `typescript-best-practices` and `unslop`. [License](c-suite/LICENSE-pstack)
+- `comment-audit` comes from `cia-insomniac-agents`. `trim-new-comments` and `write-adr` come from StoreTracker. CoryFishi maintains `check-upstream` here.
 
-```powershell
-node c-suite/skills/check-upstream/scripts/check.mjs
-```
-
-## Origin
-
-The ten commands in the first table are adapted from [Matt Pocock's skills, version 1.3.2](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b), under the [MIT license](c-suite/LICENSE-mattpocock). The interview commands share [grilling](c-suite/docs/grilling.md). `grill-with-docs` includes domain modeling and uses [write-adr](c-suite/skills/write-adr/SKILL.md) for the project's ADR conventions. Architecture review and TDD share [codebase design](c-suite/docs/codebase-design.md). `retro` includes [writing for agents](c-suite/skills/retro/writing-for-agents.md). These guides are read directly so they don't add duplicate commands.
-
-`code-review` uses the project's existing specs or issue tracker. The architecture report works offline. The debugging workflow includes a Bash template for manual steps and can also collect observations in chat.
-
-The four gstack commands are adapted from [Garry Tan's gstack, version 1.113.0.0](https://github.com/garrytan/gstack/tree/2429925b04b27c4a2657480f68c43d623ff4559f) under the [MIT license](c-suite/LICENSE-gstack). They use project tools and report in chat by default. The shared [test guidance](c-suite/docs/test-value.md) draws on [OpenClaw's test audit](https://github.com/openclaw/openclaw/blob/a214e76/.agents/skills/test-audit/SKILL.md) ([MIT](c-suite/LICENSE-openclaw)). `write-skill` draws on [Nico Bailon's skill-diet](https://github.com/nicobailon/skill-diet/tree/5f41df1) ([MIT](c-suite/LICENSE-skill-diet)).
-
-The 24 principles and 15 other skills come from [Lauren Tan's pstack, version 0.15.51](https://github.com/cursor/plugins/tree/8519d086ddfcc39141ee186d63fb30f27e30f4fb/harness/pstack/claude-code), under the [MIT license](c-suite/LICENSE-pstack). The [Claude Code adapter](c-suite/docs/harness/claude-code.md) maps Cursor tools to Claude Code and omits commands outside this selection. `arena` omits the reference to `poteto-mode`. `catch-up` uses `explain-simpler` for plain language.
-
-Some skills have clearer names than their originals. The [source record](c-suite/skills/check-upstream/references/sources.json) maps each upstream name to the local one, so upstream changes still reach the renamed skill. From pstack: `ketchup`, `correct`, `sharpen`, `reframe`, `in-your-own-words`, `how`, `why` and six principles, listed in [Renamed skills in 0.8.0](#renamed-skills-in-080). From Matt Pocock: `wait-what`. From gstack: `qa-only`.
-
-`comment-audit` is copied from the `cia-insomniac-agents` repository (`skills/comment-audit`). `trim-new-comments` and `write-adr` are rewritten from the StoreTracker repository's `comment-pass` and `write-adr` skills, with the project-specific paths, tools and rules removed.
+The testing guidance also draws on [OpenClaw](https://github.com/openclaw/openclaw/blob/a214e76/.agents/skills/test-audit/SKILL.md) ([license](c-suite/LICENSE-openclaw)). `write-skill` draws on [Nico Bailon's skill-diet](https://github.com/nicobailon/skill-diet) ([license](c-suite/LICENSE-skill-diet)). The [source record](c-suite/skills/check-upstream/references/sources.json) tracks the revisions used.
