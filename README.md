@@ -1,8 +1,10 @@
 # C-Suite
 
-Cory's collection of Claude Code skills for designing, building, testing and reviewing software.
+Cory's collection of agent skills for designing, building, testing and reviewing software. They install as a Claude Code plugin, and into Codex, Gemini CLI, Cursor and other agents with the installer below.
 
 ## Install
+
+### Claude Code
 
 ```
 /plugin marketplace add CoryFishi/agent-skills
@@ -12,9 +14,55 @@ Cory's collection of Claude Code skills for designing, building, testing and rev
 Run a skill with `/c-suite:<name>`. For example, start a design interview with
 `/c-suite:grill-with-docs How should we handle partial refunds?`
 
-### Switching from `kit`
+#### Switching from `kit`
 
 In `/plugin`, refresh the `coryfishi-skills` marketplace, install C-Suite in the same scope as `kit`, then disable `kit`. Replace `/kit:` with `/c-suite:` in saved commands. The individual skill names are unchanged.
+
+### Other tools: Codex, Gemini CLI, Cursor and more
+
+The skills are plain `SKILL.md` folders, so any coding agent that reads Agent Skills can use them. What matters is the tool, not the model: GPT, Gemini, Claude, Llama or a local model all work, as long as the tool running it loads skill folders.
+
+First, clone this repository. The installer needs Node.js 18 or newer.
+
+```
+git clone https://github.com/CoryFishi/agent-skills
+cd agent-skills
+```
+
+Then run the line for your tool:
+
+| Tool | Command | Installs into | Call a skill with |
+|---|---|---|---|
+| Codex | `node c-suite/scripts/install.mjs codex` | `~/.agents/skills` | `$tdd`, or `/skills` to pick one |
+| Gemini CLI | `node c-suite/scripts/install.mjs gemini` | `~/.gemini/skills` | Ask for it by name: "use the tdd skill" |
+| Cursor | `node c-suite/scripts/install.mjs cursor` | `~/.cursor/skills` | `/tdd` |
+| OpenCode | `node c-suite/scripts/install.mjs agents` | `~/.agents/skills` | Ask for it by name |
+| GitHub Copilot CLI | `node c-suite/scripts/install.mjs --dir ~/.copilot/skills` | `~/.copilot/skills` | Ask for it by name |
+| Any other agent | `node c-suite/scripts/install.mjs --dir <its skills folder>` | That folder | However that agent calls skills |
+
+`~` is your home folder, `C:\Users\<you>` on Windows. You can type `~` in `--dir` in any shell, including PowerShell.
+
+Restart the agent after installing. Then check that it works by calling `grill-me` with a question, for example "use the grill-me skill: should we cache this endpoint?"
+
+Notes:
+
+- **Codex, Gemini CLI and OpenCode all read `~/.agents/skills`.** If you use more than one of them, install once with `agents`, which also covers Codex. Don't also install with `gemini`, or Gemini CLI loads every skill twice.
+- **Gemini CLI** may need Agent Skills turned on in its settings first.
+- **One repository only:** add `--project` to install into the current repository's `.agents/skills`, `.gemini/skills` or `.cursor/skills` instead of your home folder. Run it from that repository, and give the installer's full path.
+- **Update:** run `git pull` in this repository, then the same install command again.
+- **Remove:** add `--uninstall` to the same command. It deletes only what the installer added.
+- **Preview:** add `--dry-run` to see what would change without writing anything.
+
+What the installer changes from the Claude Code plugin:
+
+- **Shared guides** go into a hidden `.c-suite` folder next to the skills, and the links point there.
+- **Tool names.** Skills that name Cursor or Claude Code tools link to [an adapter](c-suite/docs/harness/other.md) that maps each one to the job it does, with a fallback when your tool has nothing like it. For example, `arena` runs its candidates one after another if your tool can't start subagents.
+- **Typed-only skills.** 54 skills run only when you call them. Cursor honours their `disable-model-invocation` flag. Codex gets the same rule through `agents/openai.yaml`. For other tools, the description also says to run the skill only when asked by name.
+- **Folder names.** The installer won't replace a skill folder with the same name from another source, such as your own `tdd`, unless you pass `--force`.
+
+#### Chat apps
+
+ChatGPT, the Gemini app and other chat apps can't load skill folders, so the installer doesn't help there. To use a skill in a chat app, open its `SKILL.md` under `c-suite/skills/<name>/`, paste the text below the frontmatter into the chat, and add your request. If it links to a guide, such as `grill-me`'s link to `c-suite/docs/grilling.md`, paste that too. This works well for skills that only talk, such as `grill-me`, `unslop`, `sharpen`, `wait-what` and the `principle-*` rules. Skills that read your code, run commands or start agents need a coding agent.
 
 ## Skills
 
