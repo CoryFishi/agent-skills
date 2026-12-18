@@ -33,6 +33,19 @@ These commands run when you type them. They include the supporting guides they n
 
 **Upgrading from 0.3.x** — Use `wait-what` in place of `bro`, `retro` in place of `reflect`, and `code-review` in place of `interrogate`. The old commands are removed. For a one-off explanation of code, use `how` and `why`. The new `teach` writes files in the current directory unless you choose another workspace.
 
+### Garry Tan's gstack
+
+These four commands run when you type them. They use the tools available in your project and work without a separate gstack installation.
+
+| Skill | Use it when |
+|---|---|
+| [`plan-eng-review`](kit/skills/plan-eng-review/SKILL.md) | You have a design and want to check data flow, failure recovery, test coverage and performance before coding. |
+| [`qa-only`](kit/skills/qa-only/SKILL.md) | You want to exercise an app, API, CLI, worker, job or webhook and get reproducible bug reports without changing code or tests. |
+| [`test-audit`](kit/skills/test-audit/SKILL.md) | You want to find weak or duplicate tests and see which regressions they protect. Edits require approval for a specific batch. |
+| [`write-skill`](kit/skills/write-skill/SKILL.md) | You want to create or trim a skill, check it against the tools it describes and try it on a realistic task. |
+
+After `grill-with-docs`, try `/kit:plan-eng-review docs/refunds.md`. Once the feature runs, use `/kit:qa-only` with the review's test plan. To check the tests themselves, try `/kit:test-audit tests --since main`.
+
 ### Other kit skills
 
 | Skill | Use it when |
@@ -63,6 +76,8 @@ The 24 `principle-*` skills are short engineering rules from pstack.
 The ten commands in the first table are adapted from [Matt Pocock's skills, version 1.3.2](https://github.com/mattpocock/skills/tree/61703f8f71d668e40369940cc95e0d758d02e67b), under the [MIT license](kit/LICENSE-mattpocock). The interview commands share [grilling](kit/docs/grilling.md). `grill-with-docs` includes domain modeling and uses [write-adr](kit/skills/write-adr/SKILL.md) for the project's ADR conventions. Architecture review and TDD share [codebase design](kit/docs/codebase-design.md). `retro` includes [writing for agents](kit/skills/retro/writing-for-agents.md). These guides are read directly so they don't add duplicate commands.
 
 `code-review` uses the project's existing specs or issue tracker. The architecture report works offline. The debugging workflow includes a Bash template for manual steps and can also collect observations in chat.
+
+The four gstack commands are adapted from [Garry Tan's gstack, version 1.113.0.0](https://github.com/garrytan/gstack/tree/2429925b04b27c4a2657480f68c43d623ff4559f) under the [MIT license](kit/LICENSE-gstack). They use project tools and report in chat by default. The shared [test guidance](kit/docs/test-value.md) draws on [OpenClaw's test audit](https://github.com/openclaw/openclaw/blob/a214e76/.agents/skills/test-audit/SKILL.md) ([MIT](kit/LICENSE-openclaw)). `write-skill` draws on [Nico Bailon's skill-diet](https://github.com/nicobailon/skill-diet/tree/5f41df1) ([MIT](kit/LICENSE-skill-diet)).
 
 The other skills and principles, apart from the three below, come from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), version 0.15.51, under the [MIT license](kit/LICENSE-pstack). The [Claude Code adapter](kit/docs/harness/claude-code.md) maps Cursor tools to Claude Code and omits commands outside this selection. `arena` omits the reference to `poteto-mode`. `ketchup` uses `wait-what` for plain language.
 

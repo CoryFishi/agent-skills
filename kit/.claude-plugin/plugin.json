@@ -1,7 +1,7 @@
 {
   "name": "kit",
-  "version": "0.4.0",
-  "description": "Skills for design interviews, testing, debugging, review, writing, and learning. Includes adaptations from Matt Pocock and pstack.",
+  "version": "0.5.0",
+  "description": "Skills for design interviews, testing, debugging, review, writing, and learning. Includes adaptations from Matt Pocock, Garry Tan's gstack, and pstack.",
   "author": { "name": "CoryFishi" },
   "license": "MIT"
 }
