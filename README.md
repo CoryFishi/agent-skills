@@ -6,7 +6,7 @@ A personal set of agent skills, packaged as a Claude Code plugin named `kit`.
 
 ```
 /plugin marketplace add CoryFishi/agent-skills
-/plugin install kit@agent-skills
+/plugin install kit@coryfishi-skills
 ```
 
 Every skill runs only when you type it, as `/kit:<name>`.
