@@ -1,0 +1,4 @@
+interface:
+  display_name: "Comment Audit"
+  short_description: "Audit comments and resolve stale ones and workarounds"
+  default_prompt: "Use $comment-audit to report on the comments in this repository, without changing anything."

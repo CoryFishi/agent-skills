@@ -20,6 +20,7 @@ Every skill runs only when you type it, as `/kit:<name>`.
 | `benchmark-checklist` | You measured a speedup or regression and want the number vetted. |
 | `create-verification-skill` | A project has no scripted way to launch the app and prove a feature works. |
 | `maintain-verification-skill` | That generated skill has drifted from the app. |
+| `comment-audit` | You want comments sorted into keep, noise, stale, or workaround, and resolved. Reports by default; edits only with `--fix`. |
 | `correct` | You keep correcting agents for the same mistakes in a repo. |
 | `reflect` | A task finished and you want its lessons turned into skill edits. |
 | `how` | You want a walkthrough of how a subsystem works. |
@@ -45,3 +46,5 @@ These skills come from [pstack](https://github.com/cursor/plugins/tree/main/psta
 - `kit/docs/harness/claude-code.md` drops the rows and sections for `poteto-agent`, `comment-sicko`, `setup-pstack`, and the pstack guide, and names commands `/kit:<name>`.
 
 The skills use Cursor tool names. Each skill tells the agent to read `kit/docs/harness/claude-code.md`, which maps those names to Claude Code.
+
+`comment-audit` is not from pstack. It is copied from the `cia-insomniac-agents` repository (`skills/comment-audit`).
