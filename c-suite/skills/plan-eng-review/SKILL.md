@@ -66,5 +66,5 @@ per distinct risk.
 | Retry after a lost reply | One durable write and the same result | Success test covers one request | Simulate response loss at the API, retry with the same key and read back the record |
 
 Use real project examples in the report. Mark any checks that can be replayed
-on the running system with `/c-suite:qa-only`. Keep unresolved decisions and
+on the running system with `/c-suite:qa-report`. Keep unresolved decisions and
 their consequences visible. A recommendation is still open until accepted.

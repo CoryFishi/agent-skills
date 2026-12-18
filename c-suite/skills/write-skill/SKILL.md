@@ -43,9 +43,9 @@ For a new skill, follow the target project's layout and invocation policy.
 When contributing to C-Suite itself, add `c-suite/skills/<name>/SKILL.md`. Match
 the YAML `name` to the directory, give it a `description` and set
 `disable-model-invocation: true` for a manual command. Update the command
-list and [source record](../update-skills/references/sources.json). List
+list and [source record](../check-upstream/references/sources.json). List
 original skills under `local` and imported ones under their source. Check
-the inventory with `node c-suite/skills/update-skills/scripts/check.mjs --offline`.
+the inventory with `node c-suite/skills/check-upstream/scripts/check.mjs --offline`.
 
 When trimming, trace a typical run. Cut repetition, stale details and
 instructions the tools already enforce. Preserve the few choices that
