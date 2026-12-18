@@ -45,6 +45,11 @@ interpreting a deletion. Inspect new dependencies and license changes.
 
 - **pstack** uses the Claude Code build. Keep the trimmed tool adapter,
   `/c-suite:` prefix, `arena` exclusions and `ketchup` link to `wait-what`.
+  When an adopted change adds a Cursor tool, field or path, add a row for it
+  to `docs/harness/other.md` as well as `claude-code.md`. The installer in
+  `scripts/install.mjs` swaps the "In Claude Code, read the adapter" line
+  for a link to `other.md`, so keep that line's wording, or update the
+  installer's pattern with it. Run `node --test c-suite/scripts` afterward.
   Prefer Matt's versions where commands overlap, including `tdd` and `teach`.
   Leave the retired `bro`, `reflect` and `interrogate` commands out.
 - **Matt Pocock** shares grilling, domain modeling, codebase design and
